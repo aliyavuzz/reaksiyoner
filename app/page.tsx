@@ -1,66 +1,51 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from 'next/link'
+import { getAllArticles } from '@/lib/articles'
+import { format } from 'date-fns'
+import { tr } from 'date-fns/locale'
 
-export default function Home() {
+export default function HomePage() {
+  const articles = getAllArticles()
+  const [featured, ...rest] = articles
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="page-container">
+      {featured && (
+        <section className="home-hero">
+          <div className="home-hero-label">Öne Çıkan</div>
+          <h1 className="home-hero-title">
+            <Link href={`/${featured.slug}`}>{featured.title}</Link>
+          </h1>
+          <p className="home-hero-excerpt">{featured.excerpt}</p>
+          <div className="home-hero-meta">
+            <span className="category-badge">{featured.category}</span>
+            <span>{featured.author}</span>
+            <span>
+              {format(new Date(featured.date), 'd MMMM yyyy', { locale: tr })}
+            </span>
+          </div>
+        </section>
+      )}
+
+      {rest.length > 0 && (
+        <section className="articles-section">
+          <div className="articles-section-title">Son Yazılar</div>
+          <div className="articles-grid">
+            {rest.map(article => (
+              <article key={article.slug} className="article-teaser">
+                <div className="article-teaser-category">{article.category}</div>
+                <h2 className="article-teaser-title">
+                  <Link href={`/${article.slug}`}>{article.title}</Link>
+                </h2>
+                <p className="article-teaser-excerpt">{article.excerpt}</p>
+                <div className="article-teaser-meta">
+                  {article.author} &mdash;{' '}
+                  {format(new Date(article.date), 'd MMMM yyyy', { locale: tr })}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
-  );
+  )
 }
