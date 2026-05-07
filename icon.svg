@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Laurel wreath left -->
+  <path d="M18 38 C14 32, 10 28, 12 22 C14 16, 20 18, 22 24" fill="none"/>
+  <path d="M15 43 C10 38, 7 33, 9 27 C11 21, 17 22, 18 28" fill="none"/>
+  <path d="M16 49 C11 45, 8 40, 11 34 C13 28, 19 30, 19 36" fill="none"/>
+  <path d="M18 55 C14 51, 12 46, 15 40 C17 35, 23 37, 22 43" fill="none"/>
+  <!-- Laurel wreath right -->
+  <path d="M82 38 C86 32, 90 28, 88 22 C86 16, 80 18, 78 24" fill="none"/>
+  <path d="M85 43 C90 38, 93 33, 91 27 C89 21, 83 22, 82 28" fill="none"/>
+  <path d="M84 49 C89 45, 92 40, 89 34 C87 28, 81 30, 81 36" fill="none"/>
+  <path d="M82 55 C86 51, 88 46, 85 40 C83 35, 77 37, 78 43" fill="none"/>
+  <!-- Wreath band -->
+  <path d="M22 58 Q50 65 78 58" fill="none" stroke-width="1"/>
+  <!-- Head/bust silhouette -->
+  <ellipse cx="50" cy="38" rx="18" ry="20" fill="none"/>
+  <!-- Facial features - Roman profile hint -->
+  <path d="M50 25 Q54 23 56 26" fill="none" stroke-width="1"/>
+  <!-- Neck -->
+  <path d="M43 56 L42 65 M57 56 L58 65" fill="none"/>
+  <!-- Shoulders/toga -->
+  <path d="M34 72 Q42 65 50 66 Q58 65 66 72 Q72 78 70 88 L30 88 Q28 78 34 72Z" fill="none"/>
+  <!-- Toga drape detail -->
+  <path d="M42 66 Q38 72 36 80" fill="none" stroke-width="1"/>
+  <!-- Eye -->
+  <circle cx="54" cy="37" r="1.5" fill="#000" stroke="none"/>
+  <!-- Nose bridge -->
+  <path d="M52 32 L54 40 L52 42" fill="none" stroke-width="1"/>
+  <!-- Lips -->
+  <path d="M49 46 Q51 48 53 46" fill="none" stroke-width="1"/>
+  <!-- Chin -->
+  <path d="M47 52 Q50 56 53 52" fill="none" stroke-width="1.2"/>
+</svg>
